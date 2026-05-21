@@ -108,12 +108,25 @@ public class PatientResSysLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_UserNameTxtActionPerformed
 
     private void LoginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginBtnActionPerformed
-        // TODO add your handling code here:
+    String username = UserNameTxt.getText();
+    String password = PassWordFld.getText();
+    
+    if(username.isEmpty() || password.isEmpty()){
+        javax.swing.JOptionPane.showMessageDialog(this,
+        "Please enter username and password");
+    }
+    else if
+      (username.equals("admin") && password.equals("1234")){
+        FrmPRSDasBoard dash = new FrmPRSDasBoard();
+        dash.setVisible(true);
+        this.dispose();
+    }
+    else{
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Wrong Username or Password");
+    }
     }//GEN-LAST:event_LoginBtnActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
